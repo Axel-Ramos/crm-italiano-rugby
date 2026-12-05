@@ -9,13 +9,21 @@ export const routes: Routes = [
             .then(m => m.LoginComponent),
     },
     {
-        path: 'dashboard',
+        path: "",
         canActivate: [authGuard],
         loadComponent: () => 
-            import('./features/dashboard/pages/dashboard/dashboard.component')
-            .then(m => m.DashboardComponent),
+            import('./core/layout/mainLayout/mainLayout.component')
+            .then(m => m.MainLayoutComponent),
+        children: [
+            {
+                path: 'dashboard',
+                canActivate: [authGuard],
+                loadComponent: () => 
+                    import('./features/dashboard/pages/dashboard/dashboard.component')
+                    .then(m => m.DashboardComponent),
+            },
+            {path: '', redirectTo: 'dashboard', pathMatch: 'full'},
+        ],
     },
-    
-    {path: '', redirectTo: 'dashboard', pathMatch: 'full'},
-    {path: '**', redirectTo: 'dashboard'}
+    {path: '**', redirectTo: 'dashboard'},
 ];
