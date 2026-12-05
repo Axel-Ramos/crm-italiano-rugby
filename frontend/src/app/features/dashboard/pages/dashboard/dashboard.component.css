@@ -1,0 +1,11 @@
+:host {
+  display: block;
+  padding: 2rem;
+  font-family: system-ui, sans-serif;
+}
+
+button {
+  padding: 0.6rem 1rem;
+  font: inherit;
+  cursor: pointer;
+}
