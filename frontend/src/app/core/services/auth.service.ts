@@ -1,5 +1,5 @@
 import { Injectable, computed, signal } from '@angular/core';
-import { User } from '../models/user.module';
+import { User } from '../models/user.model';
 
 //Usuarios de prueba
 const USUARIOS: User[] = [

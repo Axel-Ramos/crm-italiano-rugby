@@ -1,11 +1,11 @@
-import {Inject} from '@angular/core';
+import {inject} from '@angular/core';
 import {CanActivateFn, Router} from '@angular/router';
 import {AuthService} from '../services/auth.service';
-import {Rol} from '../models/user.module';
+import {Rol} from '../models/user.model';
 
 export const roleGuard: CanActivateFn = (route) => {
-    const authService = Inject(AuthService);
-    const router = Inject(Router);
+    const authService = inject(AuthService);
+    const router = inject(Router);
 
     const user = authService.user();
     const requiredRole = (route.data['role'] ?? []) as Rol;
