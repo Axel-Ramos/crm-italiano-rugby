@@ -1,0 +1,5 @@
+:host { display: block; padding: 2rem; }
+form { display: flex; flex-direction: column; gap: 0.5rem; max-width: 360px; }
+input, select, button { padding: 0.6rem; font: inherit; }
+.acciones { display: flex; gap: 0.5rem; margin-top: 1rem; }
+.error { color: #c0392b; }

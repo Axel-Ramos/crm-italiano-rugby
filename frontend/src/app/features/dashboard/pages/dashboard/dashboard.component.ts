@@ -9,12 +9,6 @@ import { AuthService } from '../../../../core/services/auth.service';
 })
 export class DashboardComponent {
     private readonly authService = inject(AuthService);
-    private readonly router = inject(Router);
 
     readonly user = this.authService.user;
-
-    logout(): void {
-        this.authService.logout();
-        this.router.navigate(['/login']);
-    }
 }

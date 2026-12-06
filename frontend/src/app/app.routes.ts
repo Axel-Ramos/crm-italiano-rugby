@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
+import { roleGuard } from './core/guards/role.guard';
 
 export const routes: Routes = [
     {
@@ -17,10 +18,31 @@ export const routes: Routes = [
         children: [
             {
                 path: 'dashboard',
-                canActivate: [authGuard],
                 loadComponent: () => 
                     import('./features/dashboard/pages/dashboard/dashboard.component')
-                    .then(m => m.DashboardComponent),
+                    .then((m) => m.DashboardComponent),
+            },
+            {
+                path: 'players',
+                loadComponent: () => 
+                    import('./features/players/pages/playersList/playersList.component')
+                    .then((m) => m.PlayersListComponent),
+            },
+            {
+                path: 'players/new',
+                canActivate: [roleGuard],
+                data: { role: ['MANAGER'] },
+                loadComponent: () => 
+                    import('./features/players/pages/playerForm/playerForm.component')
+                    .then((m) => m.PlayerFormComponent),
+            },
+            {
+                path: 'players/:id/edit',
+                canActivate: [roleGuard],
+                data: { role: ['MANAGER'] },
+                loadComponent: () => 
+                    import('./features/players/pages/playerForm/playerForm.component')
+                    .then((m) => m.PlayerFormComponent),
             },
             {path: '', redirectTo: 'dashboard', pathMatch: 'full'},
         ],

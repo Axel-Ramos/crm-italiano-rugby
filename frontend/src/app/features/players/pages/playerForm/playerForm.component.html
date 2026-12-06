@@ -1,0 +1,29 @@
+<h1>{{ esEdicion ? 'Editar jugador' : 'Nuevo jugador' }}</h1>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <label for="nombre">Nombre</label>
+  <input id="nombre" formControlName="nombre" />
+
+  <label for="apellido">Apellido</label>
+  <input id="apellido" formControlName="apellido" />
+
+  <label for="fechaNacimiento">Fecha de nacimiento</label>
+  <input id="fechaNacimiento" type="date" formControlName="fechaNacimiento" />
+
+  <label for="posicion">Posición</label>
+  <select id="posicion" formControlName="posicion">
+    <option value="" disabled>Elegí una posición</option>
+    @for (p of posiciones; track p) {
+      <option [value]="p">{{ p }}</option>
+    }
+  </select>
+
+  @if (form.touched && form.invalid) {
+    <p class="error">Completá todos los campos.</p>
+  }
+
+  <div class="acciones">
+    <button type="submit">Guardar</button>
+    <button type="button" (click)="cancelar()">Cancelar</button>
+  </div>
+</form>
