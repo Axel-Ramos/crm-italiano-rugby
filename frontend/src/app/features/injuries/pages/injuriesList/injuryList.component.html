@@ -1,0 +1,40 @@
+<h1>Lesiones</h1>
+
+<div class="barra">
+  <p>Lesiones activas: {{ totalActivas() }}</p>
+  <label>
+    <input type="checkbox" [checked]="soloActivas()" (change)="toggleSoloActivas()" />
+    Solo activas
+  </label>
+  @if (isManager()) {
+    <a routerLink="/injuries/new" class="boton">Registrar lesión</a>
+  }
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Jugador</th><th>Lesión</th><th>Fecha</th><th>Estado</th>
+      @if (isManager()) { <th></th> }
+    </tr>
+  </thead>
+  <tbody>
+    @for (injury of injuries(); track injury.id) {
+      <tr>
+        <td>{{ nombreJugador(injury.playerId) }}</td>
+        <td>{{ injury.descripcion }}</td>
+        <td>{{ injury.fechaLesion }}</td>
+        <td>{{ injury.estado }}</td>
+        @if (isManager()) {
+          <td>
+            @if (injury.estado === 'ACTIVA') {
+              <button type="button" (click)="darDeAlta(injury.id)">Dar de alta</button>
+            }
+          </td>
+        }
+      </tr>
+    } @empty {
+      <tr><td [attr.colspan]="isManager() ? 5 : 4">No hay lesiones para mostrar</td></tr>
+    }
+  </tbody>
+</table>

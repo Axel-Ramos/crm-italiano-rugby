@@ -1,6 +1,6 @@
 import { Component, inject} from '@angular/core';
 import { AttendanceService } from '../../services/attendance.service';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { PlayersService } from '../../../players/services/players.service';
 import { AuthService } from '../../../../core/services/auth.service';
 

@@ -1,0 +1,26 @@
+<h1>Registrar lesión</h1>
+
+<form [formGroup]="injuryForm" (ngSubmit)="onSubmit()">
+  <label for="playerId">Jugador</label>
+  <select id="playerId" formControlName="playerId">
+    <option [ngValue]="0" disabled>Elegí un jugador</option>
+    @for (player of players(); track player.id) {
+      <option [ngValue]="player.id">{{ player.apellido }}, {{ player.nombre }}</option>
+    }
+  </select>
+
+  <label for="descripcion">Lesión</label>
+  <input id="descripcion" formControlName="descripcion" placeholder="Ej: esguince de tobillo" />
+
+  <label for="fechaLesion">Fecha de la lesión</label>
+  <input id="fechaLesion" type="date" formControlName="fechaLesion" />
+
+  @if (injuryForm.touched && injuryForm.invalid) {
+    <p class="error">Completá todos los campos.</p>
+  }
+
+  <div class="acciones">
+    <button type="submit">Guardar</button>
+    <button type="button" (click)="cancelar()">Cancelar</button>
+  </div>
+</form>

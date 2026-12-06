@@ -47,7 +47,7 @@ export const routes: Routes = [
             {
                 path: 'attendance',
                 loadComponent: () => 
-                    import('./features/attendace/pages/attendanceList/attendanceList.component')
+                    import('./features/attendance/pages/attendanceList/attendanceList.component')
                     .then((m) => m.AttendanceListComponent),
             },
             {
@@ -55,8 +55,22 @@ export const routes: Routes = [
                 canActivate: [roleGuard],
                 data: { role: ['MANAGER'] },
                 loadComponent: () => 
-                    import('./features/attendace/pages/attendanceRegister/attendanceRegister.component')
+                    import('./features/attendance/pages/attendanceRegister/attendanceRegister.component')
                     .then((m) => m.AttendanceRegisterComponent),
+            },
+            {
+                path: "injuries",
+                loadComponent: () =>
+                    import("./features/injuries/pages/injuriesList/injuryList.component")
+                .then((m) => m.InjuryListComponent),
+            },
+            {
+                path: "injuries/new",
+                canActivate: [roleGuard],
+                data: { role: ["MANAGER"] },
+                loadComponent: () =>
+                    import("./features/injuries/pages/injuriesForm/injuryForm.component")
+                .then((m) => m.InjuryFormComponent),
             },
             {path: '', redirectTo: 'dashboard', pathMatch: 'full'},
         ],

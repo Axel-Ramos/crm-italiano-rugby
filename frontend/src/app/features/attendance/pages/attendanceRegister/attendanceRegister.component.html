@@ -11,7 +11,7 @@
     @for (player of players(); track player.id) {
       <tr>
         <td>
-          <input type="checkbox" [checked]="estaPresente(player.id)" (change)="toggle(player.id)" />
+          <input type="checkbox" [checked]="estaPresente(player.id)" (change)="togglePresencia(player.id)" />
         </td>
         <td>{{ player.apellido }}</td>
         <td>{{ player.nombre }}</td>
@@ -20,4 +20,4 @@
   </tbody>
 </table>
 
-<button type="button" (click)="guardar()">Guardar asistencia</button>
+<button type="button" (click)="guardarAsistencias()">Guardar asistencia</button>

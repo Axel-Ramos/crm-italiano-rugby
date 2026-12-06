@@ -24,13 +24,13 @@ export class AttendanceService {
         return Math.round((asistencias / delJugador.length) * 100);
     }
 
-    registerAttendance(fecha: string, asistencia: { playerId: number; presente: boolean }): void {
+    registerAttendance(fecha: string, asistencias: { playerId: number; presente: boolean }[]): void {
         const categoriaId = this.authService.user()?.categoriaId;
         if (!categoriaId) return;
 
         let id = Math.max(0, ...this.attendances().map(a => a.id));
-        const nuevos: Attendance[] = [asistencia].map((entrada) => ({
-            id: id++,
+        const nuevos: Attendance[] = asistencias.map((entrada) => ({
+            id: ++id,
             playerId: entrada.playerId,
             fecha,
             presente: entrada.presente,
@@ -38,7 +38,7 @@ export class AttendanceService {
         }));
 
         this._attendances.update((attendances) => [
-            ...attendances.filter((attendance) => attendance.fecha === fecha && attendance.categoriaId === categoriaId),
+            ...attendances.filter((attendance) => !(attendance.fecha === fecha && attendance.categoriaId === categoriaId)),
             ...nuevos
         ]);
     }

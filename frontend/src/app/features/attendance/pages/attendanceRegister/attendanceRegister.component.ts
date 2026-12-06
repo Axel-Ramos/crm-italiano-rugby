@@ -13,7 +13,7 @@ export class AttendanceRegisterComponent {
     private readonly playersService = inject(PlayersService);
     private readonly router = inject(Router);
 
-    readonly fecha = signal(new Date().toLocaleDateString("es-ES"));
+    readonly fecha = signal(new Date().toLocaleDateString("en-CA"));
     readonly players = this.playersService.players;
     readonly presentes = signal<number[]>([]);
 
