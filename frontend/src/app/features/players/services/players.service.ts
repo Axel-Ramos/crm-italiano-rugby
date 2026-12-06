@@ -7,7 +7,7 @@ const PLAYERS: Player[] = [
         id: 1,
         nombre: "Juan",
         apellido: "Pérez",
-        fachaNacimiento: "1990-01-01",
+        fechaNacimiento: "1990-01-01",
         posicion: "Hooker",
         categoriaId: "PS"
     }

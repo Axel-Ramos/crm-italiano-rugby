@@ -27,7 +27,7 @@ export class PlayerFormComponent {
         posicion: ['', Validators.required]
     });
 
-    cosntructor() {
+    constructor() {
         if (this.id !== null) {
             const player = this.playersService.getPlayerById(this.id);
             if (!player) {

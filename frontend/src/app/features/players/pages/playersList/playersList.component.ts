@@ -20,6 +20,6 @@ export class PlayersListComponent {
         const texto = this.busqueda().trim().toLowerCase();
         return this.playersService
         .players()
-        .filter(player => {`${player.nombre} ${player.apellido}`.toLowerCase().includes(texto) });
+        .filter(player => `${player.nombre} ${player.apellido}`.toLowerCase().includes(texto) );
     });
 }  

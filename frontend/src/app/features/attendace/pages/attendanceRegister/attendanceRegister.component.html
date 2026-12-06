@@ -1,0 +1,23 @@
+<h1>Registrar asistencia</h1>
+
+<label for="fecha">Fecha del entrenamiento</label>
+<input #f id="fecha" type="date" [value]="fecha()" (change)="cambiarFecha(f.value)" />
+
+<table>
+  <thead>
+    <tr><th>Presente</th><th>Apellido</th><th>Nombre</th></tr>
+  </thead>
+  <tbody>
+    @for (player of players(); track player.id) {
+      <tr>
+        <td>
+          <input type="checkbox" [checked]="estaPresente(player.id)" (change)="toggle(player.id)" />
+        </td>
+        <td>{{ player.apellido }}</td>
+        <td>{{ player.nombre }}</td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<button type="button" (click)="guardar()">Guardar asistencia</button>

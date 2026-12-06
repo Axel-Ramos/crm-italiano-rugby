@@ -1,6 +1,6 @@
 <h1>{{ esEdicion ? 'Editar jugador' : 'Nuevo jugador' }}</h1>
 
-<form [formGroup]="form" (ngSubmit)="onSubmit()">
+<form [formGroup]="playerForm" (ngSubmit)="onSubmit()">
   <label for="nombre">Nombre</label>
   <input id="nombre" formControlName="nombre" />
 
@@ -18,7 +18,7 @@
     }
   </select>
 
-  @if (form.touched && form.invalid) {
+  @if (playerForm.touched && playerForm.invalid) {
     <p class="error">Completá todos los campos.</p>
   }
 

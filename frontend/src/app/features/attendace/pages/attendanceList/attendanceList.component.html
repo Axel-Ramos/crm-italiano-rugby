@@ -1,0 +1,25 @@
+<h1>Asistencias</h1>
+
+<div class="barra">
+  <p>Entrenamientos registrados: {{ totalAttendances() }}</p>
+  @if (isManager()) {
+    <a routerLink="/attendance/register" class="boton">Registrar asistencia</a>
+  }
+</div>
+
+<table>
+  <thead>
+    <tr><th>Apellido</th><th>Nombre</th><th>% de asistencia</th></tr>
+  </thead>
+  <tbody>
+    @for (player of players(); track player.id) {
+      <tr>
+        <td>{{ player.apellido }}</td>
+        <td>{{ player.nombre }}</td>
+        <td>{{ porcentaje(player.id) }}%</td>
+      </tr>
+    } @empty {
+      <tr><td colspan="3">No hay jugadores</td></tr>
+    }
+  </tbody>
+</table>

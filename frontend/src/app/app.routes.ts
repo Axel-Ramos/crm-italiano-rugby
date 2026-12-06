@@ -44,6 +44,20 @@ export const routes: Routes = [
                     import('./features/players/pages/playerForm/playerForm.component')
                     .then((m) => m.PlayerFormComponent),
             },
+            {
+                path: 'attendance',
+                loadComponent: () => 
+                    import('./features/attendace/pages/attendanceList/attendanceList.component')
+                    .then((m) => m.AttendanceListComponent),
+            },
+            {
+                path: 'attendance/register',
+                canActivate: [roleGuard],
+                data: { role: ['MANAGER'] },
+                loadComponent: () => 
+                    import('./features/attendace/pages/attendanceRegister/attendanceRegister.component')
+                    .then((m) => m.AttendanceRegisterComponent),
+            },
             {path: '', redirectTo: 'dashboard', pathMatch: 'full'},
         ],
     },

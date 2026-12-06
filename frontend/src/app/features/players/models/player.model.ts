@@ -2,7 +2,7 @@ export interface Player {
     id: number;
     nombre: string;
     apellido: string;
-    fachaNacimiento: string;
+    fechaNacimiento: string;
     posicion: string;
     categoriaId: string;
 }

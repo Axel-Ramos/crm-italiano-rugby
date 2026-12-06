@@ -6,5 +6,5 @@ export interface User {
     apellido: string;
     email: string;
     rol: Rol;
-    categoriaId: string | number;
+    categoriaId: string;
 }
