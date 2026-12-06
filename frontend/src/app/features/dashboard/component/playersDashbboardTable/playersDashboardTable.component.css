@@ -1,0 +1,4 @@
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.6rem; border-bottom: 1px solid #e5e7eb; }
+.estado { padding: 0.2rem 0.6rem; border-radius: 999px; background: #dcfce7; color: #14532d; font-size: 0.85rem; }
+.estado.lesionado { background: #fee2e2; color: #991b1b; }

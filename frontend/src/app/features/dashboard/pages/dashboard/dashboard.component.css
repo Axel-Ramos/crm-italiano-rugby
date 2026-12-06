@@ -1,11 +1,2 @@
-:host {
-  display: block;
-  padding: 2rem;
-  font-family: system-ui, sans-serif;
-}
-
-button {
-  padding: 0.6rem 1rem;
-  font: inherit;
-  cursor: pointer;
-}
+:host { display: block; padding: 2rem; font-family: system-ui, sans-serif; }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin: 1.5rem 0; }

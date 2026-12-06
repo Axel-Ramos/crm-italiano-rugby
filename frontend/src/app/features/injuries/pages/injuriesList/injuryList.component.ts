@@ -23,7 +23,7 @@ export class InjuryListComponent {
     readonly injuries = computed(() => 
        this.injuriesService
        .injuries()
-       .filter((injury) => !this.soloLesionados() ? injury.estado === 'LESIONADO' : true)
+       .filter((injury) => !this.soloLesionados() || injury.estado === 'LESIONADO')
     );
 
     nombreJugador(playerId: number): string {

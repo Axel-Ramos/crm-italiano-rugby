@@ -20,13 +20,13 @@ export class InjuryFormComponent {
     readonly players = this.playersService.players;
 
     injuryForm = this.fb.nonNullable.group({
-        playerId: [0, Validators.required],
+        playerId: [0, Validators.min(1)],
         descripcion: ['', Validators.required],
         fechaLesion: [new Date().toLocaleDateString("en-CA"), Validators.required]
     });
 
     onSubmit(): void {
-        if (this.injuryForm.valid) {
+        if (this.injuryForm.invalid) {
             this.injuryForm.markAllAsTouched();
             return;
         }

@@ -1,2 +1,13 @@
 <h1>Dashboard</h1>
 <p>Hola {{ user()?.nombre }} ({{ user()?.rol }})</p>
+
+<section class="tarjetas">
+  <app-summary-card [valor]="totalJugadores()" etiqueta="Jugadores" />
+  <app-summary-card [valor]="disponibles()" etiqueta="Disponibles" />
+  <app-summary-card [valor]="lesionados()" etiqueta="Lesionados" />
+  <app-summary-card [valor]="promedioAsistencia() + '%'" etiqueta="Asistencia promedio" />
+  <app-summary-card [valor]="entrenamientos()" etiqueta="Entrenamientos registrados" />
+</section>
+
+<h2>Jugadores</h2>
+<app-players-dashboard-table [filas]="filas()" />

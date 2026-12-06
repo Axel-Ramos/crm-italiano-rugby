@@ -1,9 +1,11 @@
 import { Component, inject } from '@angular/core';
-import { Router } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth.service';
+import { SummaryCarComponent } from '../../component/summaryCard/summaryCard.component';
+import { PlayerDashboardTableComponent } from '../../component/playersDashbboardTable/playersDashboardTable.component';
 
 @Component({
     selector: 'app-dashboard',
+    imports: [SummaryCarComponent, PlayerDashboardTableComponent],
     templateUrl: './dashboard.component.html',
     styleUrl: './dashboard.component.css'
 })
