@@ -6,7 +6,7 @@ import { Component, input } from "@angular/core"
     styleUrls: ["./summaryCard.component.css"]
 })
 
-export class SummaryCarComponent{
+export class SummaryCardComponent{
     readonly valor = input.required<string | number>();
     readonly etiqueta = input.required<string>();
 }

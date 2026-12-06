@@ -1,5 +1,4 @@
 import { Component, input} from "@angular/core";
-import { readonly } from "@angular/forms/signals";
 
 export interface PlayerDashboardRow{
     id: number;
@@ -10,7 +9,7 @@ export interface PlayerDashboardRow{
 }
 
 @Component({
-    selector: "app-player-dashboard-table",
+    selector: "app-players-dashboard-table",
     templateUrl: "./playersDashboardTable.component.html",
     styleUrls: ["./playersDashboardTable.component.css"]
 })
